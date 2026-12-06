@@ -55,9 +55,14 @@ Portfolio
 - Online payment links
 - Web client
 
-## Cut order if time runs short
+## Stretch backlog (not in MVP; only if time allows)
 1. Recurring invoices
 2. Overdue push reminders
-3. Partial payments
-4. PDF polish
-5. Forecast refinements
+
+Partial payments stay a non-goal.
+
+## Cut order if the MVP runs late
+Drop in this order, keeping the core flows (auth, clients, invoices, numbering, payments, dashboard):
+1. PDF polish (keep a basic PDF)
+2. Forecast refinements (keep outstanding and overdue totals)
+3. EUR / NBP rates (fall back to PLN-only invoices)
