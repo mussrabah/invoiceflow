@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: invoiceflow-db
+    environment:
+      POSTGRES_DB: invoiceflow
+      POSTGRES_USER: invoiceflow
+      POSTGRES_PASSWORD: invoiceflow_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - invoiceflow-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U invoiceflow -d invoiceflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+#docker compose down stops it and keeps your data.
+#docker compose down -v stops it and deletes the data. This is handy for re-running migrations from scratch.
+volumes:
+  invoiceflow-pgdata:
