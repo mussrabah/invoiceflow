@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: invoiceflow-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/invoiceflow}
+    username: ${DB_USER:invoiceflow}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
