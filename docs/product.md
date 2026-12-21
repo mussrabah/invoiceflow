@@ -16,8 +16,13 @@ Her jobs to be done:
 
 ## Key decisions
 - Single-owner accounts: each user sees only their own data.
-- Base currency PLN; invoices in PLN or EUR (NBP rate stored on issue date).
-- VAT rate chosen per line item (23%, 8%, 5%, 0%), rounded per line.
+- Base currency PLN; invoices in PLN or EUR. The NBP rate is taken from the
+  last business day before the tax point (VAT act, art. 31a) and stored on the invoice.
+- VAT: rates 23/8/5/0% for domestic invoices, chosen per line item and rounded
+  per line. EU B2B services use "np II" with reverse charge ("odwrotne
+  obciążenie"; buyer's EU VAT number required). Non-EU (np I), goods
+  (WDT/export), exempt (zw) and domestic reverse charge (oo) are non-goals.
+- The user is an active VAT payer.
 - Gapless invoice numbering per user per year (e.g. FV/2026/001).
 - Android and iOS release; Kotlin with Compose Multiplatform shared code.
 - InvoiceFlow is a tracker, not certified accounting software.
@@ -52,6 +57,8 @@ Portfolio
 - Tax filing, JPK, accounting exports
 - Teams, roles, multiple companies per user
 - Partial payments, credit notes, corrections
+- VAT exemption (zw), non-EU services (np I), goods (WDT/export), domestic
+  reverse charge (oo)
 - Online payment links
 - Web client
 
